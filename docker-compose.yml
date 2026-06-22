@@ -1,0 +1,74 @@
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - '2181:2181'
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    depends_on:
+      - zookeeper
+    ports:
+      - '9092:9092'
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
+
+  service-voyages:
+    build:
+      context: .
+      dockerfile: service-voyages/Dockerfile
+    ports:
+      - '50051:50051'
+    depends_on:
+      - kafka
+    environment:
+      GRPC_PORT: 50051
+      PROTO_PATH: /proto/voyages.proto
+
+  service-reservations:
+    build:
+      context: .
+      dockerfile: service-reservations/Dockerfile
+    ports:
+      - '50052:50052'
+    depends_on:
+      - kafka
+    environment:
+      GRPC_PORT: 50052
+      PROTO_PATH: /proto/reservations.proto
+      KAFKA_BROKER: kafka:9092
+
+  service-notifications:
+    build:
+      context: .
+      dockerfile: service-notifications/Dockerfile
+    ports:
+      - '3003:3003'
+    depends_on:
+      - kafka
+    environment:
+      KAFKA_BROKER: kafka:9092
+      HTTP_PORT: 3003
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    ports:
+      - '3000:3000'
+    depends_on:
+      - service-voyages
+      - service-reservations
+      - service-notifications
+    environment:
+      HTTP_PORT: 3000
+      VOYAGES_SERVICE_URL: service-voyages:50051
+      RESERVATIONS_SERVICE_URL: service-reservations:50052
+      PROTO_DIR: /proto

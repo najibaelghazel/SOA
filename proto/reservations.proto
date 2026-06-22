@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package reservations;
+
+service ReservationsService {
+  rpc CreateReservation(ReservationData) returns (ReservationResponse);
+  rpc GetReservation(ReservationRequest) returns (ReservationResponse);
+  rpc ListReservations(Empty) returns (ReservationsListResponse);
+  rpc UpdateReservationStatus(StatusUpdateRequest) returns (ReservationResponse);
+  rpc CancelReservation(ReservationRequest) returns (StatusResponse);
+}
+
+message Empty {}
+
+message ReservationRequest {
+  string id = 1;
+}
+
+message ReservationData {
+  string voyage_id = 1;
+  string client_nom = 2;
+  string client_email = 3;
+  int32 nb_personnes = 4;
+  string statut = 5;
+}
+
+message StatusUpdateRequest {
+  string id = 1;
+  string statut = 2;
+}
+
+message ReservationResponse {
+  string id = 1;
+  string voyage_id = 2;
+  string client_nom = 3;
+  string client_email = 4;
+  int32 nb_personnes = 5;
+  string statut = 6;
+  string date_reservation = 7;
+}
+
+message ReservationsListResponse {
+  repeated ReservationResponse reservations = 1;
+}
+
+message StatusResponse {
+  bool success = 1;
+  string message = 2;
+}

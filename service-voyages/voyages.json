@@ -1,0 +1,82 @@
+[
+  {
+    "id": "v1",
+    "destination": "Paris",
+    "type": "vol",
+    "prix": 299.99,
+    "date_depart": "2026-07-01",
+    "date_retour": "2026-07-08",
+    "places_disponibles": 50,
+    "description": "Vol direct Paris - découverte de la ville lumière"
+  },
+  {
+    "id": "v2",
+    "destination": "Tokyo",
+    "type": "vol",
+    "prix": 899.99,
+    "date_depart": "2026-08-15",
+    "date_retour": "2026-08-25",
+    "places_disponibles": 30,
+    "description": "Vol aller-retour Tokyo avec escale"
+  },
+  {
+    "id": "v3",
+    "destination": "Barcelone",
+    "type": "hôtel",
+    "prix": 450,
+    "date_depart": "2026-06-20",
+    "date_retour": "2026-06-27",
+    "places_disponibles": 20,
+    "description": "Hôtel 4 étoiles centre-ville Barcelone"
+  },
+  {
+    "id": "v4",
+    "destination": "New York",
+    "type": "vol",
+    "prix": 749.99,
+    "date_depart": "2026-09-10",
+    "date_retour": "2026-09-20",
+    "places_disponibles": 40,
+    "description": "Vol New York - Big Apple experience"
+  },
+  {
+    "id": "v5",
+    "destination": "Marrakech",
+    "type": "hôtel",
+    "prix": 320,
+    "date_depart": "2026-07-15",
+    "date_retour": "2026-07-22",
+    "places_disponibles": 25,
+    "description": "Riad traditionnel avec piscine à Marrakech"
+  },
+  {
+    "id": "v6",
+    "destination": "Londres",
+    "type": "vol",
+    "prix": 189.99,
+    "date_depart": "2026-08-01",
+    "date_retour": "2026-08-05",
+    "places_disponibles": 60,
+    "description": "Vol low-cost Londres week-end"
+  },
+  {
+    "id": "v7",
+    "destination": "Bali",
+    "type": "hôtel",
+    "prix": 680,
+    "date_depart": "2026-10-01",
+    "date_retour": "2026-10-14",
+    "places_disponibles": 15,
+    "description": "Resort balinais face à la mer"
+  },
+  {
+    "id": "v8",
+    "destination": "Rome",
+    "type": "vol",
+    "prix": 249.99,
+    "date_depart": "2026-07-20",
+    "date_retour": "2026-07-27",
+    "places_disponibles": 35,
+    "description": "Vol Rome - art et gastronomie italienne"
+  }
+]

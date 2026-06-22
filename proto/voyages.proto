@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package voyages;
+
+service VoyagesService {
+  rpc GetVoyage(VoyageRequest) returns (VoyageResponse);
+  rpc ListVoyages(Empty) returns (VoyagesListResponse);
+  rpc CreateVoyage(VoyageData) returns (VoyageResponse);
+  rpc UpdateVoyage(VoyageUpdateRequest) returns (VoyageResponse);
+  rpc DeleteVoyage(VoyageRequest) returns (StatusResponse);
+}
+
+message Empty {}
+
+message VoyageRequest {
+  string id = 1;
+}
+
+message VoyageData {
+  string destination = 1;
+  string type = 2;
+  double prix = 3;
+  string date_depart = 4;
+  string date_retour = 5;
+  int32 places_disponibles = 6;
+  string description = 7;
+}
+
+message VoyageUpdateRequest {
+  string id = 1;
+  string destination = 2;
+  string type = 3;
+  double prix = 4;
+  string date_depart = 5;
+  string date_retour = 6;
+  int32 places_disponibles = 7;
+  string description = 8;
+}
+
+message VoyageResponse {
+  string id = 1;
+  string destination = 2;
+  string type = 3;
+  double prix = 4;
+  string date_depart = 5;
+  string date_retour = 6;
+  int32 places_disponibles = 7;
+  string description = 8;
+}
+
+message VoyagesListResponse {
+  repeated VoyageResponse voyages = 1;
+}
+
+message StatusResponse {
+  bool success = 1;
+  string message = 2;
+}

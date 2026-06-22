@@ -1,0 +1,15 @@
+{
+  "name": "service-notifications",
+  "version": "1.0.0",
+  "description": "Microservice Notifications - Kafka consumer + RxDB + REST",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "kafkajs": "^2.2.4",
+    "rxdb": "^15.39.0",
+    "uuid": "^10.0.0"
+  }
+}
